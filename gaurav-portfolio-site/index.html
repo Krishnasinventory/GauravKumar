@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaurav Kumar | PhD Researcher in NLP</title>
+  <meta name="description" content="PhD researcher at IISER Bhopal working on reliable automated fact-checking, multimodal verification, and LLM reasoning." />
+  <link rel="icon" href="images/logo/favicon.ico" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Oswald', 'sans-serif'],
+          },
+          colors: {
+            accent: '#f26641',
+            accentHover: '#e0532e',
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-[#eef1f6] text-[#2f343e] dark:bg-[#191a21] dark:text-[#e5e7eb] min-h-screen transition-colors duration-300">
+  <!-- Interactive Connected-Dots Background -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Sticky Top Header Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#eef1f6]/85 dark:bg-[#191a21]/85 border-b border-slate-200/80 dark:border-[#2e303c]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#panel-profile" onclick="switchTab('profile'); return false;" class="flex items-center gap-3 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-accent text-white font-display font-bold text-lg flex items-center justify-center shadow-md shadow-accent/30 group-hover:scale-105 transition-transform">
+          G
+        </div>
+        <div class="leading-tight">
+          <span class="font-display text-lg font-bold tracking-wide text-[#2f343e] dark:text-white">Gaurav Kumar<span class="text-accent">.</span></span>
+          <span class="block text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400">PhD · NLP Researcher</span>
+        </div>
+      </a>
+
+      <!-- Desktop Top Nav Links -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6 text-sm font-semibold">
+        <button type="button" data-tab="profile" onclick="switchTab('profile')" class="nav-link active hover:text-accent transition-colors">Home</button>
+        <button type="button" data-tab="about" onclick="switchTab('about')" class="nav-link hover:text-accent transition-colors">About</button>
+        <button type="button" data-tab="resume" onclick="switchTab('resume')" class="nav-link hover:text-accent transition-colors">Resume</button>
+        <button type="button" data-tab="portfolio" onclick="switchTab('portfolio')" class="nav-link hover:text-accent transition-colors">Research</button>
+        <button type="button" data-tab="outreach" onclick="switchTab('outreach')" class="nav-link hover:text-accent transition-colors">Outreach</button>
+        <button type="button" data-tab="contact" onclick="switchTab('contact')" class="nav-link hover:text-accent transition-colors">Contact</button>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" type="button" aria-label="Toggle dark or light theme" class="p-2 rounded-xl bg-white dark:bg-[#2a2b36] border border-slate-200 dark:border-[#3e404f] text-slate-700 dark:text-slate-200 hover:border-accent transition-colors">
+          <i id="theme-icon-sun" data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+          <i id="theme-icon-moon" data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
+        </button>
+        <a href="mailto:gaurav22@iiserb.ac.in" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-accent hover:bg-accentHover text-white text-xs font-semibold shadow-md shadow-accent/25 transition-all">
+          <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+          <span>Email Me</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" class="md:hidden p-2 rounded-xl bg-white dark:bg-[#2a2b36] border border-slate-200 dark:border-[#3e404f]">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobile-nav" class="hidden md:hidden border-t border-slate-200 dark:border-[#2e303c] bg-white dark:bg-[#22232c] px-4 py-3 space-y-1">
+      <button type="button" data-tab="profile" onclick="switchTab('profile')" class="nav-link active block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">Home</button>
+      <button type="button" data-tab="about" onclick="switchTab('about')" class="nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">About</button>
+      <button type="button" data-tab="resume" onclick="switchTab('resume')" class="nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">Resume</button>
+      <button type="button" data-tab="portfolio" onclick="switchTab('portfolio')" class="nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">Research</button>
+      <button type="button" data-tab="outreach" onclick="switchTab('outreach')" class="nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">Outreach</button>
+      <button type="button" data-tab="contact" onclick="switchTab('contact')" class="nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">Contact</button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- HOME PANEL -->
+    <section id="panel-profile" class="panel-view active space-y-8">
+      <!-- Hero Card -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#232530] via-[#2b2d3a] to-[#1b1c24] text-white border border-[#3a3c4c] shadow-2xl p-6 sm:p-10 lg:p-14">
+        <div class="watermark-text absolute -top-4 -left-2 text-[72px] sm:text-[120px] lg:text-[155px] text-white/[0.035] uppercase">GAURAV</div>
+        <div class="watermark-text absolute -bottom-6 right-2 text-[68px] sm:text-[115px] lg:text-[145px] text-white/[0.035]">Kumar</div>
+
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-accent/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-indigo-500/15 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Left: 3D Tilt Portrait & Floating AI Badges -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div id="hero-tilt" class="tilt-card relative w-64 sm:w-72 md:w-80">
+              <div class="relative rounded-2xl overflow-hidden border-2 border-white/15 shadow-2xl bg-[#181920] aspect-[4/4.4]">
+                <img
+                  src="images/hero/gaurav.jpg"
+                  alt="Gaurav Kumar - PhD Researcher in NLP"
+                  class="w-full h-full object-cover object-top"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#14151b]/80 via-transparent to-transparent"></div>
+                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-slate-200 bg-black/55 backdrop-blur-md px-3.5 py-2 rounded-xl border border-white/10">
+                  <span class="flex items-center gap-1.5 font-medium"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> IISER Bhopal</span>
+                  <span class="text-accent font-semibold">PhD · NLP</span>
+                </div>
+              </div>
+
+              <!-- 4 Floating AI Badges (Positioned cleanly outside bottom bar) -->
+              <div class="float-badge absolute -top-3 -left-3 sm:-left-6 bg-[#242632]/95 backdrop-blur-md border border-white/15 px-3 py-1.5 rounded-xl shadow-xl flex items-center gap-2 text-xs font-semibold">
+                <span class="w-6 h-6 rounded-lg bg-accent/20 text-accent flex items-center justify-center"><i data-lucide="brain-circuit" class="w-3.5 h-3.5"></i></span>
+                <span>LLM Reasoning</span>
+              </div>
+              <div class="float-badge float-badge-delay-1 absolute top-10 -right-3 sm:-right-6 bg-[#242632]/95 backdrop-blur-md border border-white/15 px-3 py-1.5 rounded-xl shadow-xl flex items-center gap-2 text-xs font-semibold">
+                <span class="w-6 h-6 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i></span>
+                <span>Fact-Checking</span>
+              </div>
+              <div class="float-badge float-badge-delay-2 absolute bottom-20 -left-3 sm:-left-6 bg-[#242632]/95 backdrop-blur-md border border-white/15 px-3 py-1.5 rounded-xl shadow-xl flex items-center gap-2 text-xs font-semibold">
+                <span class="w-6 h-6 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center"><i data-lucide="layers" class="w-3.5 h-3.5"></i></span>
+                <span>Multimodal</span>
+              </div>
+              <div class="float-badge float-badge-delay-3 absolute bottom-20 -right-3 sm:-right-6 bg-[#242632]/95 backdrop-blur-md border border-white/15 px-3 py-1.5 rounded-xl shadow-xl flex items-center gap-2 text-xs font-semibold">
+                <span class="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center"><i data-lucide="cpu" class="w-3.5 h-3.5"></i></span>
+                <span>Agentic AI</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Intro & Typing Headline -->
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/15 border border-accent/30 text-accent text-xs font-semibold uppercase tracking-wider mb-4">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              PhD Researcher · Natural Language Processing
+            </span>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-3">
+              Gaurav Kumar
+            </h1>
+
+            <h2 class="text-lg sm:text-2xl font-medium text-slate-200 mb-5 min-h-[2.2rem]">
+              Specializing in <span id="typed-role" class="text-accent font-bold">Fact-Checking.</span><span class="typing-cursor"></span>
+            </h2>
+
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-7">
+              Doctoral researcher at the Indian Institute of Science Education and Research (IISER) Bhopal. I build reliable NLP systems for automated fact verification, multimodal fusion, and evidence-aware LLM reasoning.
+            </p>
+
+            <!-- Hero Quick Metrics -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl mx-auto lg:mx-0 mb-7 text-left">
+              <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
+                <div class="text-[11px] uppercase tracking-wider text-slate-400">Research Focus</div>
+                <div class="text-sm font-semibold text-white mt-0.5">Fact Verification &amp; LLMs</div>
+              </div>
+              <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
+                <div class="text-[11px] uppercase tracking-wider text-slate-400">Recent Venues</div>
+                <div class="text-sm font-semibold text-white mt-0.5">WWW 2026 · AACL 2026</div>
+              </div>
+              <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
+                <div class="text-[11px] uppercase tracking-wider text-slate-400">Affiliation</div>
+                <div class="text-sm font-semibold text-white mt-0.5">IISER Bhopal, India</div>
+              </div>
+            </div>
+
+            <!-- CTAs -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <button type="button" onclick="switchTab('portfolio')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm shadow-lg shadow-accent/30 transition-all">
+                <span>Explore Publications</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <button type="button" onclick="switchTab('resume')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm transition-all">
+                <i data-lucide="file-text" class="w-4 h-4 text-accent"></i>
+                <span>View CV &amp; Skills</span>
+              </button>
+              <a href="https://github.com/gauravkumar62024" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="p-3 rounded-xl bg-white/10 hover:bg-accent border border-white/15 text-white transition-colors">
+                <i data-lucide="github" class="w-4 h-4"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/gaurav-kumar-31b2b3162/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="p-3 rounded-xl bg-white/10 hover:bg-accent border border-white/15 text-white transition-colors">
+                <i data-lucide="linkedin" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Research Preview Strip on Home -->
+      <div class="rounded-2xl bg-white dark:bg-[#2a2b36] border border-slate-200 dark:border-[#3e404f] shadow-xl p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-accent">Featured Highlights</span>
+            <h3 class="font-display text-2xl font-bold text-[#2f343e] dark:text-white mt-0.5">Recent Publications &amp; Systems</h3>
+          </div>
+          <button type="button" onclick="switchTab('portfolio')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline">
+            <span>View all 4 papers &amp; 3 systems</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] flex flex-col justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold text-accent">IJCNLP-AACL 2026 Findings</span>
+              <h4 class="font-bold text-sm mt-1 leading-snug">Entailed Opinion Matters: Fact-Checking via Entailment Ability</h4>
+            </div>
+            <a href="https://aclanthology.org/2026.findings-aacl.172/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-accent hover:underline">
+              Read on ACL Anthology <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] flex flex-col justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold text-accent">WWW 2026 · Web4Good Track</span>
+              <h4 class="font-bold text-sm mt-1 leading-snug">MultiCheck: Unified Multimodal Fact Verification (0.84 F1)</h4>
+            </div>
+            <a href="https://dl.acm.org/doi/pdf/10.1145/3774904.3793031" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-accent hover:underline">
+              Read ACM PDF <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] flex flex-col justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold text-accent">Preprint · arXiv 2026</span>
+              <h4 class="font-bold text-sm mt-1 leading-snug">SEEK: Semantic Evidence Extraction via Adaptive ChunKing</h4>
+            </div>
+            <a href="https://arxiv.org/abs/2605.26755" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-accent hover:underline">
+              View on arXiv <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ProCv Iconic Tab Bar -->
+    <nav aria-label="Portfolio section tabs" class="my-6">
+      <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3">
+        <button type="button" data-tab="profile" onclick="switchTab('profile')" class="tab-btn active flex flex-col items-center justify-center gap-1.5 py-3.5 px-2 rounded-xl bg-white dark:bg-[#2a2b36] border border-slate-200 dark:border-[#3e404f] text-xs sm:text-sm font-semibold transition-all hover:border-accent">
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span>Home</span>
+        </button>
+        <button type="button" data-tab="about" onclick="switchTab('about')" class="tab-btn flex flex-col items-center justify-center gap-1.5 py-3.5 px-2 rounded-xl bg-white dark:bg-[#2a2b36] border border-slate-200 dark:border-[#3e404f] text-xs sm:text-sm font-semibold transition-all hover:border-accent">
+          <i data-lucide="user" class="w-4 h-4"></i>
+          <span>About</span>
+        </button>
+        <button type="button" data-tab="resume" onclick="switchTab('resume')" class="tab-btn flex flex-col items-center justify-center gap-1.5 py-3.5 px-2 rounded-xl bg-white dark:bg-[#2a2b36] border border-slate-200 dark:border-[#3e404f] text-xs sm:text-sm font-semibold transition-all hover:border-accent">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>Resume</span>
+        </button>
+        <button type="button" data-tab="portfolio" onclick="switchTab('portfolio')" class="tab-btn flex flex-col items-center justify-center gap-1.5 py-3.5 px-2 rounded-xl bg-white dark:bg-[#2a2b36] border border-slate-200 dark:border-[#3e404f] text-xs sm:text-sm font-semibold transition-all hover:border-accent">
+          <i data-lucide="briefcase" class="w-4 h-4"></i>
+          <span>Research</span>
+        </button>
+        <button type="button" data-tab="outreach" onclick="switchTab('outreach')" class="tab-btn flex flex-col items-center justify-center gap-1.5 py-3.5 px-2 rounded-xl bg-white dark:bg-[#2a2b36] border border-slate-200 dark:border-[#3e404f] text-xs sm:text-sm font-semibold transition-all hover:border-accent">
+          <i data-lucide="mic" class="w-4 h-4"></i>
+          <span>Outreach</span>
+        </button>
+        <button type="button" data-tab="contact" onclick="switchTab('contact')" class="tab-btn flex flex-col items-center justify-center gap-1.5 py-3.5 px-2 rounded-xl bg-white dark:bg-[#2a2b36] border border-slate-200 dark:border-[#3e404f] text-xs sm:text-sm font-semibold transition-all hover:border-accent">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span>Contact</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ABOUT PANEL -->
+    <section id="panel-about" class="panel-view">
+      <div class="rounded-2xl bg-white dark:bg-[#2a2b36] border border-slate-200 dark:border-[#3e404f] shadow-xl p-6 sm:p-10 space-y-10">
+        <div class="border-b border-slate-200 dark:border-[#3e404f] pb-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-accent">01 · Profile</span>
+          <h2 class="section-title relative pl-4 font-display text-2xl sm:text-3xl font-bold text-[#2f343e] dark:text-white mt-1">About Me</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-2xl">
+            Designing trustworthy NLP pipelines for fact verification across text, multilingual, and multimodal settings.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-4">
+            <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-[#3e404f] shadow-lg aspect-[4/4.4] bg-slate-100 dark:bg-[#1f2028]">
+              <img src="images/hero/gaurav.jpg" alt="Gaurav Kumar portrait" class="w-full h-full object-cover object-top" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 space-y-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-accent">Reliable NLP for Fact Verification</span>
+              <h3 class="font-display text-2xl font-bold mt-1 text-[#2f343e] dark:text-white">Evidence-Aware Reasoning in LLMs</h3>
+            </div>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              My research targets robust evidence-aware reasoning in large language models, with emphasis on entailment-driven verification, multilingual transfer, and multimodal fusion for misinformation-heavy environments.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-sm">
+              <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200/70 dark:border-[#424557]">
+                <span class="text-slate-500 dark:text-slate-400">Name</span>
+                <span class="font-semibold">Gaurav Kumar</span>
+              </div>
+              <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200/70 dark:border-[#424557]">
+                <span class="text-slate-500 dark:text-slate-400">Affiliation</span>
+                <span class="font-semibold">IISER Bhopal</span>
+              </div>
+              <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200/70 dark:border-[#424557]">
+                <span class="text-slate-500 dark:text-slate-400">Location</span>
+                <span class="font-semibold">Bhopal, India</span>
+              </div>
+              <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200/70 dark:border-[#424557]">
+                <span class="text-slate-500 dark:text-slate-400">Email</span>
+                <a href="mailto:gaurav22@iiserb.ac.in" class="font-semibold text-accent hover:underline">gaurav22@iiserb.ac.in</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Research Interest Cards -->
+        <div>
+          <h3 class="section-title relative pl-4 font-display text-xl sm:text-2xl font-bold mb-6 text-[#2f343e] dark:text-white">Research Interests &amp; Methods</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] hover:border-accent transition-all group">
+              <div class="w-11 h-11 rounded-xl bg-accent/15 text-accent flex items-center justify-center mb-4 group-hover:bg-accent group-hover:text-white transition-colors">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-bold text-base mb-1.5">Fact-Checking Systems</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">General, multilingual, and multimodal fact verification with entailment-driven claim-evidence consistency scoring.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] hover:border-accent transition-all group">
+              <div class="w-11 h-11 rounded-xl bg-accent/15 text-accent flex items-center justify-center mb-4 group-hover:bg-accent group-hover:text-white transition-colors">
+                <i data-lucide="bot" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-bold text-base mb-1.5">Agentic AI &amp; MCP</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Autonomous LLM systems, prompt engineering, and Model Context Protocol (MCP) evidence-routing workflows.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] hover:border-accent transition-all group">
+              <div class="w-11 h-11 rounded-xl bg-accent/15 text-accent flex items-center justify-center mb-4 group-hover:bg-accent group-hover:text-white transition-colors">
+                <i data-lucide="eye" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-bold text-base mb-1.5">Vision-Language Grounding</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Contrastive multimodal representation learning and relational fusion for meme and web-trust verification.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] hover:border-accent transition-all group">
+              <div class="w-11 h-11 rounded-xl bg-accent/15 text-accent flex items-center justify-center mb-4 group-hover:bg-accent group-hover:text-white transition-colors">
+                <i data-lucide="zap" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-bold text-base mb-1.5">LLM Reasoning &amp; Eval</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Inference optimization, retrieval-grounded generation, and benchmark-driven error analysis and ablations.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] hover:border-accent transition-all group">
+              <div class="w-11 h-11 rounded-xl bg-accent/15 text-accent flex items-center justify-center mb-4 group-hover:bg-accent group-hover:text-white transition-colors">
+                <i data-lucide="sliders" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-bold text-base mb-1.5">LoRA &amp; PEFT Fine-Tuning</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Parameter-efficient adaptation of language and vision-language models for Natural Language Inference.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] hover:border-accent transition-all group">
+              <div class="w-11 h-11 rounded-xl bg-accent/15 text-accent flex items-center justify-center mb-4 group-hover:bg-accent group-hover:text-white transition-colors">
+                <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-bold text-base mb-1.5">Biomedical NLP &amp; ADR</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Adverse drug reaction mining and discontinuous entity extraction from clinical text.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME PANEL -->
+    <section id="panel-resume" class="panel-view">
+      <div class="rounded-2xl bg-white dark:bg-[#2a2b36] border border-slate-200 dark:border-[#3e404f] shadow-xl p-6 sm:p-10 space-y-10">
+        <div class="border-b border-slate-200 dark:border-[#3e404f] pb-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-accent">02 · Credentials</span>
+          <h2 class="section-title relative pl-4 font-display text-2xl sm:text-3xl font-bold text-[#2f343e] dark:text-white mt-1">Resume &amp; Academic Training</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-2xl">
+            Research appointments, teaching assistantships, education, technical stack, and honors.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Work & Research Experience -->
+          <div>
+            <h3 class="font-display text-xl font-bold mb-5 flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-accent/15 text-accent flex items-center justify-center"><i data-lucide="briefcase" class="w-4 h-4"></i></span>
+              Research &amp; Teaching Experience
+            </h3>
+            <div class="space-y-5 border-l-2 border-slate-200 dark:border-[#424557] pl-5">
+              <div class="relative p-5 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557]">
+                <span class="absolute -left-[27px] top-5 w-3 h-3 rounded-full bg-accent ring-4 ring-white dark:ring-[#2a2b36]"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-accent/15 text-accent">2022 – Present</span>
+                  <span class="text-xs text-slate-500 dark:text-slate-400">Bhopal, India</span>
+                </div>
+                <h4 class="font-bold text-base">PhD Researcher (NLP)</h4>
+                <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-3">IISER Bhopal · Supervisor: Dr. Akshay Agarwal</p>
+                <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
+                  <li>Developed entailment-driven fact-checking framework with up to 28.6% macro-F1 gains on LIAR-RAW and 44.3% on RAW-FC.</li>
+                  <li>Built MultiCheck, a unified multimodal verification pipeline integrating text and image encoders with relational fusion.</li>
+                  <li>Designed reproducible evaluation pipelines for multilingual and multimodal claim verification.</li>
+                </ul>
+              </div>
+
+              <div class="relative p-5 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557]">
+                <span class="absolute -left-[27px] top-5 w-3 h-3 rounded-full bg-accent ring-4 ring-white dark:ring-[#2a2b36]"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-accent/15 text-accent">2023 – 2026</span>
+                  <span class="text-xs text-slate-500 dark:text-slate-400">Bhopal, India</span>
+                </div>
+                <h4 class="font-bold text-base">Teaching Assistant</h4>
+                <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-3">IISER Bhopal · 7 Undergraduate &amp; Graduate Courses</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                  <div class="p-2 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">
+                    <span class="font-bold text-accent">DSE316</span> · Deep Learning
+                  </div>
+                  <div class="p-2 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">
+                    <span class="font-bold text-accent">ECS102</span> · Intro to Programming
+                  </div>
+                  <div class="p-2 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">
+                    <span class="font-bold text-accent">DSE310</span> · Database Systems
+                  </div>
+                  <div class="p-2 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">
+                    <span class="font-bold text-accent">DSE407/607</span> · NLP (2×)
+                  </div>
+                  <div class="p-2 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">
+                    <span class="font-bold text-accent">DSE418/618</span> · Advanced NLP
+                  </div>
+                  <div class="p-2 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">
+                    <span class="font-bold text-accent">ECS202</span> · Data Structures &amp; Alg.
+                  </div>
+                </div>
+              </div>
+
+              <div class="relative p-5 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557]">
+                <span class="absolute -left-[27px] top-5 w-3 h-3 rounded-full bg-accent ring-4 ring-white dark:ring-[#2a2b36]"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-accent/15 text-accent">2022</span>
+                  <span class="text-xs text-slate-500 dark:text-slate-400">New Delhi, India</span>
+                </div>
+                <h4 class="font-bold text-base">M.Tech Thesis Researcher</h4>
+                <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-2">Jawaharlal Nehru University · Supervisor: Dr. Aditi Sharan</p>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Researched deep learning methods for adverse drug reaction extraction from clinical text, focusing on discontinuous entity mentions.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education & Honors -->
+          <div class="space-y-8">
+            <div>
+              <h3 class="font-display text-xl font-bold mb-5 flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-accent/15 text-accent flex items-center justify-center"><i data-lucide="graduation-cap" class="w-4 h-4"></i></span>
+                Education
+              </h3>
+              <div class="space-y-4 border-l-2 border-slate-200 dark:border-[#424557] pl-5">
+                <div class="relative p-4 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557]">
+                  <span class="absolute -left-[27px] top-5 w-3 h-3 rounded-full bg-accent ring-4 ring-white dark:ring-[#2a2b36]"></span>
+                  <div class="flex justify-between items-center mb-1">
+                    <span class="text-xs font-bold text-accent">2022 – Present</span>
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-500">CPI: 8.00/10</span>
+                  </div>
+                  <h4 class="font-bold text-base">PhD · Data Science and Engineering</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Indian Institute of Science Education and Research, Bhopal</p>
+                </div>
+                <div class="relative p-4 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557]">
+                  <span class="absolute -left-[27px] top-5 w-3 h-3 rounded-full bg-accent ring-4 ring-white dark:ring-[#2a2b36]"></span>
+                  <div class="flex justify-between items-center mb-1">
+                    <span class="text-xs font-bold text-accent">2020 – 2022</span>
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-500">CPI: 8.2/9</span>
+                  </div>
+                  <h4 class="font-bold text-base">M.Tech · Statistical Computing (Data Science)</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Jawaharlal Nehru University, New Delhi</p>
+                </div>
+                <div class="relative p-4 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557]">
+                  <span class="absolute -left-[27px] top-5 w-3 h-3 rounded-full bg-accent ring-4 ring-white dark:ring-[#2a2b36]"></span>
+                  <div class="flex justify-between items-center mb-1">
+                    <span class="text-xs font-bold text-accent">2015 – 2019</span>
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-500">CPI: 8.11/10</span>
+                  </div>
+                  <h4 class="font-bold text-base">B.Tech · Computer Science and Engineering</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Aryabhatta Knowledge University, Patna</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Honors & Certifications -->
+            <div>
+              <h3 class="font-display text-xl font-bold mb-4 flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-accent/15 text-accent flex items-center justify-center"><i data-lucide="award" class="w-4 h-4"></i></span>
+                Honors &amp; Certifications
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557]">
+                  <span class="text-accent font-bold">2025</span>
+                  <div class="font-bold mt-0.5">Best Teaching Assistant Award</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">IISER Bhopal (Aug–Nov 2025)</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557]">
+                  <span class="text-accent font-bold">2021 &amp; 2022</span>
+                  <div class="font-bold mt-0.5">GATE Qualification (CSE)</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">National-level CS &amp; Engineering</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557]">
+                  <span class="text-accent font-bold">2020</span>
+                  <div class="font-bold mt-0.5">JNU Entrance Examination</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Selected for M.Tech Data Science</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557]">
+                  <span class="text-accent font-bold">2018 – 2019</span>
+                  <div class="font-bold mt-0.5">IIT Kanpur · Internshala · MSME</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">57-day Research, Python &amp; Web Dev</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technical Capability Matrix -->
+        <div class="pt-4 border-t border-slate-200 dark:border-[#3e404f]">
+          <h3 class="section-title relative pl-4 font-display text-xl font-bold mb-6 text-[#2f343e] dark:text-white">Technical Capability Matrix</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] space-y-3">
+              <h4 class="font-bold text-xs uppercase tracking-wider text-accent">NLP &amp; LLM Skills</h4>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">LoRA / PEFT Fine-Tuning</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">BERT &amp; RoBERTa</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">Natural Language Inference</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">Prompt Engineering</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">Fact-Checking</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">Multilingual &amp; Multimodal</span>
+              </div>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] space-y-3">
+              <h4 class="font-bold text-xs uppercase tracking-wider text-accent">ML &amp; Data Science</h4>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">Supervised &amp; Unsupervised ML</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">Feature Engineering</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">Model Optimization</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">Statistical Modeling</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">Cross-Validation</span>
+              </div>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] space-y-3">
+              <h4 class="font-bold text-xs uppercase tracking-wider text-accent">Programming &amp; Tools</h4>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">Python</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">PyTorch</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">Scikit-learn</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">NumPy &amp; Pandas</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">SQL</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">Git &amp; GitHub</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">Docker</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">Bash &amp; Linux</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH: PUBLICATIONS & PROJECTS PANEL -->
+    <section id="panel-portfolio" class="panel-view">
+      <div class="rounded-2xl bg-white dark:bg-[#2a2b36] border border-slate-200 dark:border-[#3e404f] shadow-xl p-6 sm:p-10 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-[#3e404f] pb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-accent">03 · Publications &amp; Systems</span>
+            <h2 class="section-title relative pl-4 font-display text-2xl sm:text-3xl font-bold text-[#2f343e] dark:text-white mt-1">Research Output</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" onclick="filterResearch('all')" class="filter-btn active px-4 py-1.5 rounded-lg text-xs font-semibold bg-accent text-white transition-all">All</button>
+            <button type="button" data-filter="publication" onclick="filterResearch('publication')" class="filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-[#323442] text-slate-700 dark:text-slate-300 hover:bg-accent hover:text-white transition-all">Publications (4)</button>
+            <button type="button" data-filter="project" onclick="filterResearch('project')" class="filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-[#323442] text-slate-700 dark:text-slate-300 hover:bg-accent hover:text-white transition-all">Projects &amp; Visuals (3)</button>
+          </div>
+        </div>
+
+        <!-- Publications List (Paper Interface Cards) -->
+        <div id="publications-block" class="space-y-4">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-accent">Peer-Reviewed Papers &amp; Preprints</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Paper 1 -->
+            <article class="research-item rounded-2xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] hover:border-accent transition-all overflow-hidden flex flex-col justify-between" data-category="publication">
+              <div>
+                <div class="px-5 py-3 bg-slate-100/80 dark:bg-[#262733] border-b border-slate-200 dark:border-[#424557] flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-accent">IJCNLP-AACL 2026 Findings</span>
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">Published</span>
+                </div>
+                <div class="p-5 space-y-2.5">
+                  <h4 class="font-bold text-base leading-snug">Entailed Opinion Matters: Improving the Fact-Checking Performance of Language Models by Relying on Their Entailment Ability</h4>
+                  <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Gaurav Kumar et al.</p>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Introduces an entailment-centered fact-checking strategy that improves macro-F1 across RAW-FC and LIAR-RAW by strengthening claim-evidence consistency scoring.</p>
+                </div>
+              </div>
+              <div class="px-5 pb-5 pt-3 border-t border-slate-200/70 dark:border-[#424557] flex flex-wrap gap-2">
+                <a href="https://aclanthology.org/2026.findings-aacl.172/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-accent text-white text-xs font-semibold hover:bg-accentHover transition-colors">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i> ACL Anthology
+                </a>
+                <a href="https://aclanthology.org/2026.findings-aacl.172.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557] text-xs font-semibold hover:border-accent transition-colors">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5 text-accent"></i> PDF
+                </a>
+              </div>
+            </article>
+
+            <!-- Paper 2 -->
+            <article class="research-item rounded-2xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] hover:border-accent transition-all overflow-hidden flex flex-col justify-between" data-category="publication">
+              <div>
+                <div class="px-5 py-3 bg-slate-100/80 dark:bg-[#262733] border-b border-slate-200 dark:border-[#424557] flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-accent">The Web Conference (WWW) 2026</span>
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">Accepted · Web4Good</span>
+                </div>
+                <div class="p-5 space-y-2.5">
+                  <h4 class="font-bold text-base leading-snug">MultiCheck: Strengthening Web Trust with Unified Multimodal Fact Verification</h4>
+                  <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Aditya Kishore*, Gaurav Kumar* et al.</p>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Presents a unified multimodal architecture with relational fusion and contrastive objectives, reporting state-of-the-art weighted F1 (0.84) on Factify 2.</p>
+                </div>
+              </div>
+              <div class="px-5 pb-5 pt-3 border-t border-slate-200/70 dark:border-[#424557] flex flex-wrap gap-2">
+                <a href="https://dl.acm.org/doi/pdf/10.1145/3774904.3793031" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-accent text-white text-xs font-semibold hover:bg-accentHover transition-colors">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5"></i> ACM PDF
+                </a>
+              </div>
+            </article>
+
+            <!-- Paper 3 -->
+            <article class="research-item rounded-2xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] hover:border-accent transition-all overflow-hidden flex flex-col justify-between" data-category="publication">
+              <div>
+                <div class="px-5 py-3 bg-slate-100/80 dark:bg-[#262733] border-b border-slate-200 dark:border-[#424557] flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-accent">DHOW-MiLLA @ WWW 2026</span>
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">Accepted</span>
+                </div>
+                <div class="p-5 space-y-2.5">
+                  <h4 class="font-bold text-base leading-snug">On VLMs for Diverse Tasks in Multimodal Meme Classification</h4>
+                  <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Deepesh Gavit, Gaurav Kumar et al.</p>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Evaluates vision-language models across diverse multimodal meme classification tasks and highlights transfer behavior under varying annotation regimes.</p>
+                </div>
+              </div>
+              <div class="px-5 pb-5 pt-3 border-t border-slate-200/70 dark:border-[#424557] flex flex-wrap gap-2">
+                <a href="https://dl.acm.org/doi/pdf/10.1145/3774905.3796487" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-accent text-white text-xs font-semibold hover:bg-accentHover transition-colors">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5"></i> ACM PDF
+                </a>
+              </div>
+            </article>
+
+            <!-- Paper 4 -->
+            <article class="research-item rounded-2xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] hover:border-accent transition-all overflow-hidden flex flex-col justify-between" data-category="publication">
+              <div>
+                <div class="px-5 py-3 bg-slate-100/80 dark:bg-[#262733] border-b border-slate-200 dark:border-[#424557] flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-accent">arXiv Preprint · 2026</span>
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-500">Under Review</span>
+                </div>
+                <div class="p-5 space-y-2.5">
+                  <h4 class="font-bold text-base leading-snug">SEEK: Semantic Evidence Extraction via Adaptive ChunKing for Multilingual Fact-Checking</h4>
+                  <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Gaurav Kumar et al.</p>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Adaptive semantic chunking pipeline for extracting high-signal evidence in multilingual automated fact-checking.</p>
+                </div>
+              </div>
+              <div class="px-5 pb-5 pt-3 border-t border-slate-200/70 dark:border-[#424557] flex flex-wrap gap-2">
+                <a href="https://arxiv.org/abs/2605.26755" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-accent text-white text-xs font-semibold hover:bg-accentHover transition-colors">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i> arXiv
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Projects & Visual Interfaces Grid -->
+        <div id="projects-block" class="space-y-4">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-accent">Selected Research Systems &amp; Interfaces</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Project 1 -->
+            <div class="research-item group rounded-2xl overflow-hidden bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] hover:border-accent transition-all flex flex-col" data-category="project">
+              <div class="relative h-48 overflow-hidden bg-[#1e2029] cursor-pointer" onclick="openModal('Fake News Detection and Link Prediction', 'images/projects/factcheck-gnn.png', 'Research prototype combining linguistic signals and graph structure to detect misinformation and predict propagation links in social media ecosystems.', ['NLP', 'Graph Neural Networks', 'Misinformation Analysis'])">
+                <img src="images/projects/factcheck-gnn.png" alt="Fake News Detection and Link Prediction" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div class="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <span class="px-3.5 py-1.5 rounded-lg bg-accent text-white text-xs font-semibold">Inspect System</span>
+                </div>
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h4 class="font-bold text-base mb-1.5">Fake News Detection &amp; Link Prediction</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Combining linguistic signals and graph structure to detect misinformation and predict propagation links.</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mt-4 text-[11px]">
+                  <span class="px-2.5 py-0.5 rounded bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">NLP</span>
+                  <span class="px-2.5 py-0.5 rounded bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">GNN</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="research-item group rounded-2xl overflow-hidden bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] hover:border-accent transition-all flex flex-col" data-category="project">
+              <div class="relative h-48 overflow-hidden bg-[#1e2029] cursor-pointer" onclick="openModal('Adverse Drug Reaction Entity Extraction', 'images/projects/biomed-adr.png', 'Entity extraction framework inspired by maximal-clique style reasoning for complex and discontinuous biomedical mentions from M.Tech thesis research at JNU.', ['Biomedical NLP', 'Named Entity Recognition', 'Deep Learning'])">
+                <img src="images/projects/biomed-adr.png" alt="Adverse Drug Reaction Entity Extraction" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div class="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <span class="px-3.5 py-1.5 rounded-lg bg-accent text-white text-xs font-semibold">Inspect System</span>
+                </div>
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h4 class="font-bold text-base mb-1.5">Adverse Drug Reaction Extraction</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Maximal-clique style reasoning for discontinuous biomedical entity mentions (JNU M.Tech Thesis).</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mt-4 text-[11px]">
+                  <span class="px-2.5 py-0.5 rounded bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">Biomedical NLP</span>
+                  <span class="px-2.5 py-0.5 rounded bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">NER</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="research-item group rounded-2xl overflow-hidden bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] hover:border-accent transition-all flex flex-col" data-category="project">
+              <div class="relative h-48 overflow-hidden bg-[#1e2029] cursor-pointer" onclick="openModal('NLP Processing Toolkit', 'images/projects/nlp-toolkit.png', 'Interactive toolkit for tokenization, POS tagging, chunking, stemming, lemmatization, NER, parsing, and feature extraction with visual outputs.', ['Python', 'NLTK', 'spaCy', 'Applied NLP'])">
+                <img src="images/projects/nlp-toolkit.png" alt="NLP Processing Toolkit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div class="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <span class="px-3.5 py-1.5 rounded-lg bg-accent text-white text-xs font-semibold">Inspect System</span>
+                </div>
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h4 class="font-bold text-base mb-1.5">NLP Processing Toolkit</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Interactive UI for tokenization, POS tagging, chunking, NER, parsing, and feature extraction.</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mt-4 text-[11px]">
+                  <span class="px-2.5 py-0.5 rounded bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">Python</span>
+                  <span class="px-2.5 py-0.5 rounded bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557]">NLTK / spaCy</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUTREACH PANEL -->
+    <section id="panel-outreach" class="panel-view">
+      <div class="rounded-2xl bg-white dark:bg-[#2a2b36] border border-slate-200 dark:border-[#3e404f] shadow-xl p-6 sm:p-10 space-y-8">
+        <div class="border-b border-slate-200 dark:border-[#3e404f] pb-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-accent">04 · Academic Service</span>
+          <h2 class="section-title relative pl-4 font-display text-2xl sm:text-3xl font-bold text-[#2f343e] dark:text-white mt-1">Talks, Workshops &amp; Service</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-2xl">
+            Symposium participation, summer schools, and conference volunteering across the ML/NLP community.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div class="space-y-4">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-accent">Symposiums &amp; Workshops</h3>
+            <div class="space-y-3">
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] flex items-center justify-between gap-4">
+                <div>
+                  <h4 class="font-bold text-sm sm:text-base">Indian Symposium on Machine Learning (IndoML 2025)</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Participant · BITS Pilani Hyderabad, India</p>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-accent/15 text-accent shrink-0">2025</span>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] flex items-center justify-between gap-4">
+                <div>
+                  <h4 class="font-bold text-sm sm:text-base">Indian Symposium on Machine Learning (IndoML 2024)</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Participant · BITS Pilani Goa, India</p>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-accent/15 text-accent shrink-0">2024</span>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] flex items-center justify-between gap-4">
+                <div>
+                  <h4 class="font-bold text-sm sm:text-base">Indian Symposium on Machine Learning (IndoML 2023)</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Participant · IIT Bombay, India</p>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-accent/15 text-accent shrink-0">2023</span>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] flex items-center justify-between gap-4">
+                <div>
+                  <h4 class="font-bold text-sm sm:text-base">CVIT Summer School</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Summer School Participant · IIIT Hyderabad, India</p>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-accent/15 text-accent shrink-0">2023</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-accent">Service &amp; Community</h3>
+            <div class="space-y-3">
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557]">
+                <div class="flex justify-between items-center mb-1">
+                  <h4 class="font-bold text-sm sm:text-base">Volunteer · EMNLP 2025</h4>
+                  <span class="text-xs font-bold text-accent">2025</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Contributed as a conference volunteer supporting organization and coordination activities.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557]">
+                <div class="flex justify-between items-center mb-1">
+                  <h4 class="font-bold text-sm sm:text-base">Academic Community · IndoML</h4>
+                  <span class="text-xs font-bold text-accent">2023 – 2025</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Contributed to technical discussions and research exchange sessions around current ML and NLP directions.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557]">
+                <div class="flex justify-between items-center mb-1">
+                  <h4 class="font-bold text-sm sm:text-base">Volunteer &amp; Participant · Engineer's Day</h4>
+                  <span class="text-xs font-bold text-accent">13 Sept 2025</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Participated in technical activities and volunteered in organizing events at IISER Bhopal.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557]">
+                <div class="flex justify-between items-center mb-1">
+                  <h4 class="font-bold text-sm sm:text-base">Open Research &amp; Reproducibility</h4>
+                  <span class="text-xs font-bold text-accent">Ongoing</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Maintains transparent experiment reporting and benchmark-focused reproducibility for fact-checking systems.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT PANEL -->
+    <section id="panel-contact" class="panel-view">
+      <div class="rounded-2xl bg-white dark:bg-[#2a2b36] border border-slate-200 dark:border-[#3e404f] shadow-xl p-6 sm:p-10 space-y-8">
+        <div class="border-b border-slate-200 dark:border-[#3e404f] pb-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-accent">05 · Get in Touch</span>
+          <h2 class="section-title relative pl-4 font-display text-2xl sm:text-3xl font-bold text-[#2f343e] dark:text-white mt-1">Let's Collaborate</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-2xl">
+            Open to research collaboration, NLP engineering opportunities, and academic discussions.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-accent/15 text-accent flex items-center justify-center shrink-0"><i data-lucide="mail" class="w-5 h-5"></i></div>
+              <div class="min-w-0">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Academic &amp; Personal Email</div>
+                <a href="mailto:gaurav22@iiserb.ac.in" class="block text-sm font-semibold hover:text-accent truncate mt-0.5">gaurav22@iiserb.ac.in</a>
+                <a href="mailto:gauravkumar62024@gmail.com" class="block text-sm font-semibold hover:text-accent truncate">gauravkumar62024@gmail.com</a>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-accent/15 text-accent flex items-center justify-center shrink-0"><i data-lucide="map-pin" class="w-5 h-5"></i></div>
+              <div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Location</div>
+                <div class="text-sm font-semibold mt-0.5">IISER Bhopal, Bhopal, India</div>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] space-y-2.5">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Professional Profiles</div>
+              <div class="flex gap-2.5">
+                <a href="https://github.com/gauravkumar62024" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557] text-xs font-semibold hover:border-accent transition-colors">
+                  <i data-lucide="github" class="w-4 h-4 text-accent"></i> GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/gaurav-kumar-31b2b3162/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-white dark:bg-[#262732] border border-slate-200 dark:border-[#424557] text-xs font-semibold hover:border-accent transition-colors">
+                  <i data-lucide="linkedin" class="w-4 h-4 text-accent"></i> LinkedIn
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="lg:col-span-7 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input id="c-name" type="text" required placeholder="Your Name" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] text-sm focus:outline-none focus:border-accent" />
+              <input id="c-email" type="email" required placeholder="Your Email" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] text-sm focus:outline-none focus:border-accent" />
+            </div>
+            <input id="c-subject" type="text" required placeholder="Subject (e.g., Research Collaboration)" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] text-sm focus:outline-none focus:border-accent" />
+            <textarea id="c-message" rows="4" required placeholder="Write your message here..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#323442] border border-slate-200 dark:border-[#424557] text-sm focus:outline-none focus:border-accent"></textarea>
+            <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm shadow-lg shadow-accent/25 transition-all">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Send Message</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-8 text-center text-xs text-slate-500 dark:text-slate-400 pb-4">
+      <p>&copy; 2026 Gaurav Kumar · IISER Bhopal · PhD Researcher in Natural Language Processing</p>
+    </footer>
+  </main>
+
+  <!-- Artifact Detail Modal -->
+  <div id="artifact-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="relative w-full max-w-2xl rounded-2xl bg-white dark:bg-[#2a2b36] border border-slate-200 dark:border-[#3e404f] shadow-2xl overflow-hidden">
+      <button type="button" onclick="closeModal()" aria-label="Close modal" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-accent transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <img id="modal-img" src="" alt="" class="w-full max-h-80 object-cover bg-[#1e2029]" />
+      <div class="p-6 space-y-3">
+        <h3 id="modal-title" class="font-display text-2xl font-bold text-[#2f343e] dark:text-white"></h3>
+        <p id="modal-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+        <div id="modal-tags" class="flex flex-wrap gap-2 pt-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-[#242632] text-white border border-accent/40 shadow-2xl text-sm font-medium">
+    <i data-lucide="check-circle" class="w-4 h-4 text-accent"></i>
+    <span id="toast-msg">Message ready!</span>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
